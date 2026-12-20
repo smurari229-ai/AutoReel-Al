@@ -28,6 +28,23 @@ import { base64ToDataUrl } from './utils/audio';
 const STORAGE_KEY_PROJECTS = 'autoreel_projects_v1';
 const STORAGE_KEY_CREDITS = 'autoreel_credits_v1';
 const STORAGE_KEY_TX = 'autoreel_tx_v1';
+async function readApiJson(res: Response): Promise<any> {
+  const raw = await res.text();
+  let data: any;
+  try {
+    data = raw ? JSON.parse(raw) : {};
+  } catch {
+    const preview = raw.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 180);
+    throw new Error(
+      `Server returned a non-JSON response (HTTP ${res.status}). ${preview || 'Please check the Vercel function logs.'}`
+    );
+  }
+  if (!res.ok) {
+    throw new Error(data?.error || `Request failed (HTTP ${res.status}).`);
+  }
+  return data;
+}
+
 
 function loadProjects(): VideoProject[] {
   try {
@@ -127,10 +144,7 @@ export default function App() {
         expressive: true,
       }),
     });
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.error || 'Voice preview failed.');
-    }
+    const data = await readApiJson(res);
     return base64ToDataUrl(data.audioBase64, data.mimeType || 'audio/wav');
   };
 
@@ -157,10 +171,7 @@ export default function App() {
           brandNotes: input.referenceNotes,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Script generation failed.');
-      }
+      const data = await readApiJson(res);
 
       const generated = data.script;
       const primaryVisual = STYLE_ASSETS[input.style].url;
