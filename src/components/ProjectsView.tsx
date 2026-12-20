@@ -27,15 +27,15 @@ export function ProjectsView({
         <div>
           <div className="text-xs text-[#8F9BB0]">Workspace Library</div>
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-[#EDF1F7]">
-            Projects & Credit Ledger
+            Projects & Demo Credit Ledger
           </h1>
           <p className="mt-2 text-sm text-[#8F9BB0]">
-            Reopen any saved video project, continue scene editing, or review credit allocation history. Stored locally in your browser.
+            Reopen any saved video project, continue scene editing, or review demo-credit activity. This is local-only bookkeeping, not a payment balance or API quota.
           </p>
         </div>
 
         <div className="text-right">
-          <div className="text-xs text-[#8F9BB0]">Remaining Studio Credits</div>
+          <div className="text-xs text-[#8F9BB0]">Demo Credits (stored on this device)</div>
           <div className="mt-0.5 font-mono text-3xl font-semibold tabular-nums text-[#EDF1F7]">
             {credits}
           </div>
@@ -133,7 +133,7 @@ export function ProjectsView({
 
       {/* Credit Transactions Table */}
       <section className="mt-12 border-t border-[#232C3D] pt-8">
-        <h2 className="mb-4 text-base font-semibold text-[#EDF1F7]">02. Credit Transaction History</h2>
+        <h2 className="mb-4 text-base font-semibold text-[#EDF1F7]">02. Demo Credit Activity</h2>
         <div className="overflow-x-auto rounded-xl border border-[#232C3D] bg-[#121722]">
           <table className="w-full min-w-[600px] text-left text-sm">
             <thead>
