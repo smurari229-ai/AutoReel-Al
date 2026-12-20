@@ -353,7 +353,7 @@ app.post('/api/voice-preview', async (req: Request, res: Response) => {
 
     const modelName = useExpressiveModel ? 'gemini-3.8-flash-tts' : 'gemini-3.8-flash-lite-tts';
 
-    const interaction = await audioAi.interactions.create({
+    const interaction = await getAudioAi().interactions.create({
       model: modelName,
       input: [
         {
@@ -407,7 +407,7 @@ app.post('/api/enhance-scene', async (req: Request, res: Response) => {
       return;
     }
 
-    const interaction = await ai.interactions.create({
+    const interaction = await getAi().interactions.create({
       model: 'gemini-helium',
       system_instruction: 'Return valid JSON only with updated narration, emotion, and visualPrompt for a single video scene.',
       input: [
