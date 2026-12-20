@@ -11,22 +11,21 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
 
-// Shared Gemini client for text & structured JSON (v1 default in SDK 3+, v1beta in 2.x)
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-  httpOptions: {
-    headers: { 'User-Agent': 'aistudio-build' },
-  },
-});
+// Create Gemini clients lazily so the serverless app can start even before a key is configured.
+function getAi(): GoogleGenAI {
+  return new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY || '',
+    httpOptions: { headers: { 'User-Agent': 'autoreel-studio' } },
+  });
+}
 
-// Dedicated v1beta client for Gemini 3.8 TTS models
-const audioAi = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-  apiVersion: 'v1beta',
-  httpOptions: {
-    headers: { 'User-Agent': 'aistudio-build' },
-  },
-});
+function getAudioAi(): GoogleGenAI {
+  return new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY || '',
+    apiVersion: 'v1beta',
+    httpOptions: { headers: { 'User-Agent': 'autoreel-studio' } },
+  });
+}
 
 const ALLOWED_VOICES = new Set(['Puck', 'Charon', 'Kore', 'Fenrir', 'Zephyr']);
 
@@ -170,7 +169,7 @@ app.post('/api/generate-script', async (req: Request, res: Response) => {
       `6. Include SEO metadata (clickable YouTube title, description, 6-8 relevant hashtags) and a thumbnail design concept.`,
     ].filter(Boolean).join('\n');
 
-    const interaction = await ai.interactions.create({
+    const interaction = await getAi().interactions.create({
       model: 'gemini-helium',
       system_instruction:
         'Return only strictly valid JSON adhering to the provided schema. Write natural, human-sounding voiceover scripts—never robotic boilerplate.',
@@ -310,7 +309,7 @@ app.post('/api/voice-preview', async (req: Request, res: Response) => {
         voice,
       }));
 
-      const interaction = await audioAi.interactions.create({
+      const interaction = await getAudioAi().interactions.create({
         model: 'gemini-3.8-flash-tts',
         input: inputBlocks,
         response_format: { type: 'audio' },
