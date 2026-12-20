@@ -123,11 +123,11 @@ export function StudioInputView({
             <div className="mb-3 flex items-center gap-2 text-xs text-[#8F9BB0]">
               <span>Topic2Video Production Studio</span>
               <span aria-hidden="true">·</span>
-              <span className="tabular-nums">{credits} credits available</span>
+              <span className="tabular-nums">{credits} demo credits</span>
             </div>
 
             <h1 className="max-w-2xl text-3xl font-bold tracking-tight text-[#EDF1F7] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
-              Turn any detailed topic into a voiced, scene-ready video
+              Build a structured script, scene-by-scene storyboard and production assets
             </h1>
             <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#8F9BB0]">
               Generate structured scripts, audition natural Hindi, Hinglish, or English voiceovers with emotion tags, edit scene by scene, and inspect the complete AutoReel engineering blueprint.
@@ -415,7 +415,7 @@ export function StudioInputView({
           {/* Primary Action Bar */}
           <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#232C3D] pt-5">
             <div className="text-xs text-[#8F9BB0]">
-              <span>Estimated cost: </span>
+              <span>Demo credit estimate: </span>
               <span className="font-mono font-semibold tabular-nums text-[#EDF1F7]">{cost.total} credits</span>
               <span className="mx-2" aria-hidden="true">·</span>
               <span className="tabular-nums">
@@ -454,7 +454,7 @@ export function StudioInputView({
                 ) : (
                   <>
                     <Clapperboard className="h-4 w-4" />
-                    Generate Video Package
+                    Generate Script & Storyboard
                     <ArrowRight className="h-4 w-4" />
                   </>
                 )}
