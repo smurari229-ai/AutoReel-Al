@@ -16,6 +16,7 @@ import {
   Subtitles,
 } from 'lucide-react';
 import { EMOTION_TONES } from '../data/presets';
+import { readApiJson } from '../utils/api';
 import { CameraMotion, SceneItem, VideoProject } from '../types';
 import {
   ambientBed,
@@ -165,8 +166,7 @@ export function StoryboardView({ project, onUpdateProject, onBackToStudio }: Sto
           expressive: true,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Voice synthesis failed.');
+      const data = await readApiJson<{ audioBase64: string; mimeType?: string; modelUsed?: string }>(res);
       const dataUrl = base64ToDataUrl(data.audioBase64, data.mimeType || 'audio/wav');
       updateScene(target.id, { audioDataUrl: dataUrl, audioModel: data.modelUsed });
     } catch (err) {
@@ -192,8 +192,7 @@ export function StoryboardView({ project, onUpdateProject, onBackToStudio }: Sto
           emotion: target.emotion,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Scene rewrite failed.');
+      const data = await readApiJson<{ narration: string; emotion: string; pauseCue: string; visualPrompt: string }>(res);
       updateScene(target.id, {
         narration: data.narration,
         emotion: data.emotion,
