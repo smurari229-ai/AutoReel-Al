@@ -50,13 +50,13 @@ function mapErrorStatus(err: unknown): { status: number; message: string } {
   if (lower.includes('api_key_invalid') || lower.includes('permission_denied') || lower.includes('api key')) {
     return {
       status: 403,
-      message: 'API key issue detected. Please verify GEMINI_API_KEY in Settings > Secrets.',
+      message: 'API key issue detected. Please verify GEMINI_API_KEY in Vercel Project Settings > Environment Variables.',
     };
   }
   if (lower.includes('resource_exhausted') || lower.includes('429') || lower.includes('quota')) {
     return {
       status: 429,
-      message: 'Rate limit or quota reached. Please wait a moment or check your key tier in Settings > Secrets.',
+      message: 'Rate limit or quota reached. Please wait a moment or check your Gemini API quota and billing tier.',
     };
   }
   if (lower.includes('not_found') || lower.includes('404')) {
@@ -106,8 +106,9 @@ function buildVoiceStyleDirection(params: {
 
 function ensureApiKey(res: Response): boolean {
   if (!process.env.GEMINI_API_KEY) {
-    res.status(500).json({
-      error: 'GEMINI_API_KEY is not configured on the server. Add it in Settings > Secrets.',
+    res.status(503).json({
+      error: 'AI features are not enabled yet. Add GEMINI_API_KEY in Vercel Project Settings > Environment Variables, then redeploy.',
+      code: 'AI_KEY_MISSING',
     });
     return false;
   }
