@@ -1,0 +1,6 @@
+{
+  "name": "AutoReel Studio",
+  "description": "Topic-to-video AI production studio featuring emotion-aware multi-speaker voiceover previews, scene-by-scene storyboard editing, and a complete production architecture blueprint for Topic2Video / AutoReel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
