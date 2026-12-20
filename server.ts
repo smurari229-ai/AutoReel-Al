@@ -122,6 +122,16 @@ app.get('/api/health', (_req: Request, res: Response) => {
   res.json({ ok: true, hasKey: Boolean(process.env.GEMINI_API_KEY) });
 });
 
+app.get('/api/ping', (_req: Request, res: Response) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({
+    ok: true,
+    service: 'autoreel-express-api',
+    adapter: 'vercel-serverless',
+    hasGeminiKey: Boolean(process.env.GEMINI_API_KEY),
+  });
+});
+
 app.post('/api/generate-script', async (req: Request, res: Response) => {
   if (!ensureApiKey(res)) return;
 
